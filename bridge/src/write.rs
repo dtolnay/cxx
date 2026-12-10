@@ -1613,9 +1613,13 @@ fn write_rust_vec_extern(out: &mut OutFile, key: &NamedImplKey) {
     out.include.cstddef = true;
     out.pragma.dollar_in_identifier = true;
 
+    // Mutable pointer: the Rust shim `ptr::write`s a new Vec here. A const
+    // pointer makes GCC treat the uninitialized `this` in `Vec<T>::Vec()` as a
+    // read (`-Wmaybe-uninitialized`, issue 1769). Matches cxx.cc's builtin
+    // `RUST_VEC_EXTERNS`.
     writeln!(
         out,
-        "void cxxbridge1$rust_vec${}$new(::rust::Vec<{}> const *ptr) noexcept;",
+        "void cxxbridge1$rust_vec${}$new(::rust::Vec<{}> *ptr) noexcept;",
         instance, inner,
     );
     writeln!(
