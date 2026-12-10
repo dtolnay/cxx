@@ -17,7 +17,7 @@ cargo_toml_env_vars(
 )
 
 rust_library(
-    name = "unicode_width",
+    name = "syn",
     srcs = glob(
         include = ["**/*.rs"],
         allow_empty = True,
@@ -35,8 +35,13 @@ rust_library(
         ],
     ),
     crate_features = [
-        "cjk",
+        "clone-impls",
         "default",
+        "derive",
+        "full",
+        "parsing",
+        "printing",
+        "proc-macro",
     ],
     crate_root = "src/lib.rs",
     edition = "2021",
@@ -48,7 +53,7 @@ rust_library(
     ],
     tags = [
         "cargo-bazel",
-        "crate-name=unicode-width",
+        "crate-name=syn",
         "manual",
         "noclippy",
         "norustfmt",
@@ -111,5 +116,10 @@ rust_library(
         "@rules_rust//rust/platform:x86_64-unknown-uefi": [],
         "//conditions:default": ["@platforms//:incompatible"],
     }),
-    version = "0.2.2",
+    version = "3.0.10",
+    deps = [
+        "@vendor__proc-macro2-1.0.107//:proc_macro2",
+        "@vendor__quote-1.0.47//:quote",
+        "@vendor__unicode-ident-1.0.27//:unicode_ident",
+    ],
 )

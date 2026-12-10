@@ -9,7 +9,7 @@
 package(default_visibility = ["//visibility:public"])
 
 alias(
-    name = "serde-1.0.229",
-    actual = "@vendor__serde-1.0.229//:serde",
+    name = "clap-4.6.10",
+    actual = "@vendor__clap-4.6.10//:clap",
     tags = ["manual"],
 )

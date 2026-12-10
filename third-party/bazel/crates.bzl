@@ -319,16 +319,16 @@ _CRATE_EDITIONS = {
 _NORMAL_DEPENDENCIES = {
     "third-party": {
         _COMMON_CONDITION: {
-            "cc": Label("@vendor//cc-1.7.0"),
-            "clap": Label("@vendor//clap-4.6.7"),
+            "cc": Label("@vendor//cc-1.13.0"),
+            "clap": Label("@vendor//clap-4.6.10"),
             "codespan-reporting": Label("@vendor//codespan-reporting-0.13.1"),
             "foldhash": Label("@vendor//foldhash-0.2.0"),
             "indexmap": Label("@vendor//indexmap-2.14.2"),
             "proc-macro2": Label("@vendor//proc-macro2-1.0.107"),
             "quote": Label("@vendor//quote-1.0.47"),
             "scratch": Label("@vendor//scratch-1.0.9"),
-            "serde": Label("@vendor//serde-1.0.229"),
-            "syn": Label("@vendor//syn-3.0.7"),
+            "serde": Label("@vendor//serde-1.0.230"),
+            "syn": Label("@vendor//syn-3.0.10"),
         },
     },
 }
@@ -470,52 +470,52 @@ def crate_repositories():
     )
     maybe(
         http_archive,
-        name = "vendor__anstyle-1.0.14",
-        sha256 = "940b3a0ca603d1eade50a4846a2afffd5ef57a9feac2c0e2ec2e14f9ead76000",
+        name = "vendor__anstyle-1.0.15",
+        sha256 = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/anstyle/1.0.14/download"],
-        strip_prefix = "anstyle-1.0.14",
-        build_file = Label("//third-party/bazel:BUILD.anstyle-1.0.14.bazel"),
+        urls = ["https://static.crates.io/crates/anstyle/1.0.15/download"],
+        strip_prefix = "anstyle-1.0.15",
+        build_file = Label("//third-party/bazel:BUILD.anstyle-1.0.15.bazel"),
     )
 
     maybe(
         http_archive,
-        name = "vendor__cc-1.7.0",
-        sha256 = "50a649af8a827553c29fb0cb4bd4a6f1a0dd695bd3232b9bc98bd9c8a3ffbb8b",
+        name = "vendor__cc-1.13.0",
+        sha256 = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/cc/1.7.0/download"],
-        strip_prefix = "cc-1.7.0",
-        build_file = Label("//third-party/bazel:BUILD.cc-1.7.0.bazel"),
+        urls = ["https://static.crates.io/crates/cc/1.13.0/download"],
+        strip_prefix = "cc-1.13.0",
+        build_file = Label("//third-party/bazel:BUILD.cc-1.13.0.bazel"),
     )
 
     maybe(
         http_archive,
-        name = "vendor__clap-4.6.7",
-        sha256 = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946",
+        name = "vendor__clap-4.6.10",
+        sha256 = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/clap/4.6.7/download"],
-        strip_prefix = "clap-4.6.7",
-        build_file = Label("//third-party/bazel:BUILD.clap-4.6.7.bazel"),
+        urls = ["https://static.crates.io/crates/clap/4.6.10/download"],
+        strip_prefix = "clap-4.6.10",
+        build_file = Label("//third-party/bazel:BUILD.clap-4.6.10.bazel"),
     )
 
     maybe(
         http_archive,
-        name = "vendor__clap_builder-4.6.7",
-        sha256 = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d",
+        name = "vendor__clap_builder-4.6.10",
+        sha256 = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/clap_builder/4.6.7/download"],
-        strip_prefix = "clap_builder-4.6.7",
-        build_file = Label("//third-party/bazel:BUILD.clap_builder-4.6.7.bazel"),
+        urls = ["https://static.crates.io/crates/clap_builder/4.6.10/download"],
+        strip_prefix = "clap_builder-4.6.10",
+        build_file = Label("//third-party/bazel:BUILD.clap_builder-4.6.10.bazel"),
     )
 
     maybe(
         http_archive,
-        name = "vendor__clap_lex-1.1.1",
-        sha256 = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486",
+        name = "vendor__clap_lex-1.1.2",
+        sha256 = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/clap_lex/1.1.1/download"],
-        strip_prefix = "clap_lex-1.1.1",
-        build_file = Label("//third-party/bazel:BUILD.clap_lex-1.1.1.bazel"),
+        urls = ["https://static.crates.io/crates/clap_lex/1.1.2/download"],
+        strip_prefix = "clap_lex-1.1.2",
+        build_file = Label("//third-party/bazel:BUILD.clap_lex-1.1.2.bazel"),
     )
 
     maybe(
@@ -530,22 +530,22 @@ def crate_repositories():
 
     maybe(
         http_archive,
-        name = "vendor__equivalent-1.0.2",
-        sha256 = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f",
+        name = "vendor__equivalent-1.0.3",
+        sha256 = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/equivalent/1.0.2/download"],
-        strip_prefix = "equivalent-1.0.2",
-        build_file = Label("//third-party/bazel:BUILD.equivalent-1.0.2.bazel"),
+        urls = ["https://static.crates.io/crates/equivalent/1.0.3/download"],
+        strip_prefix = "equivalent-1.0.3",
+        build_file = Label("//third-party/bazel:BUILD.equivalent-1.0.3.bazel"),
     )
 
     maybe(
         http_archive,
-        name = "vendor__find-msvc-tools-0.1.14",
-        sha256 = "aedcfb3409746eddb02b9e19ebda1c3394f759a152e48ee875a0844d1b955484",
+        name = "vendor__find-msvc-tools-0.1.17",
+        sha256 = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/find-msvc-tools/0.1.14/download"],
-        strip_prefix = "find-msvc-tools-0.1.14",
-        build_file = Label("//third-party/bazel:BUILD.find-msvc-tools-0.1.14.bazel"),
+        urls = ["https://static.crates.io/crates/find-msvc-tools/0.1.17/download"],
+        strip_prefix = "find-msvc-tools-0.1.17",
+        build_file = Label("//third-party/bazel:BUILD.find-msvc-tools-0.1.17.bazel"),
     )
 
     maybe(
@@ -560,12 +560,12 @@ def crate_repositories():
 
     maybe(
         http_archive,
-        name = "vendor__hashbrown-0.17.1",
-        sha256 = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a",
+        name = "vendor__hashbrown-0.17.2",
+        sha256 = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/hashbrown/0.17.1/download"],
-        strip_prefix = "hashbrown-0.17.1",
-        build_file = Label("//third-party/bazel:BUILD.hashbrown-0.17.1.bazel"),
+        urls = ["https://static.crates.io/crates/hashbrown/0.17.2/download"],
+        strip_prefix = "hashbrown-0.17.2",
+        build_file = Label("//third-party/bazel:BUILD.hashbrown-0.17.2.bazel"),
     )
 
     maybe(
@@ -620,32 +620,32 @@ def crate_repositories():
 
     maybe(
         http_archive,
-        name = "vendor__serde-1.0.229",
-        sha256 = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+        name = "vendor__serde-1.0.230",
+        sha256 = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/serde/1.0.229/download"],
-        strip_prefix = "serde-1.0.229",
-        build_file = Label("//third-party/bazel:BUILD.serde-1.0.229.bazel"),
+        urls = ["https://static.crates.io/crates/serde/1.0.230/download"],
+        strip_prefix = "serde-1.0.230",
+        build_file = Label("//third-party/bazel:BUILD.serde-1.0.230.bazel"),
     )
 
     maybe(
         http_archive,
-        name = "vendor__serde_core-1.0.229",
-        sha256 = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+        name = "vendor__serde_core-1.0.230",
+        sha256 = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/serde_core/1.0.229/download"],
-        strip_prefix = "serde_core-1.0.229",
-        build_file = Label("//third-party/bazel:BUILD.serde_core-1.0.229.bazel"),
+        urls = ["https://static.crates.io/crates/serde_core/1.0.230/download"],
+        strip_prefix = "serde_core-1.0.230",
+        build_file = Label("//third-party/bazel:BUILD.serde_core-1.0.230.bazel"),
     )
 
     maybe(
         http_archive,
-        name = "vendor__serde_derive-1.0.229",
-        sha256 = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+        name = "vendor__serde_derive-1.0.230",
+        sha256 = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/serde_derive/1.0.229/download"],
-        strip_prefix = "serde_derive-1.0.229",
-        build_file = Label("//third-party/bazel:BUILD.serde_derive-1.0.229.bazel"),
+        urls = ["https://static.crates.io/crates/serde_derive/1.0.230/download"],
+        strip_prefix = "serde_derive-1.0.230",
+        build_file = Label("//third-party/bazel:BUILD.serde_derive-1.0.230.bazel"),
     )
 
     maybe(
@@ -660,12 +660,12 @@ def crate_repositories():
 
     maybe(
         http_archive,
-        name = "vendor__syn-3.0.7",
-        sha256 = "d62a2e0561533f2ca2561d0cf27fd9fedb640a1bf2616ff5d5c80d99017faadc",
+        name = "vendor__syn-3.0.10",
+        sha256 = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/syn/3.0.7/download"],
-        strip_prefix = "syn-3.0.7",
-        build_file = Label("//third-party/bazel:BUILD.syn-3.0.7.bazel"),
+        urls = ["https://static.crates.io/crates/syn/3.0.10/download"],
+        strip_prefix = "syn-3.0.10",
+        build_file = Label("//third-party/bazel:BUILD.syn-3.0.10.bazel"),
     )
 
     maybe(
@@ -680,22 +680,22 @@ def crate_repositories():
 
     maybe(
         http_archive,
-        name = "vendor__unicode-ident-1.0.26",
-        sha256 = "d245f478577f809a851594d02313b640fb437e0bb33866753cff937863096954",
+        name = "vendor__unicode-ident-1.0.27",
+        sha256 = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/unicode-ident/1.0.26/download"],
-        strip_prefix = "unicode-ident-1.0.26",
-        build_file = Label("//third-party/bazel:BUILD.unicode-ident-1.0.26.bazel"),
+        urls = ["https://static.crates.io/crates/unicode-ident/1.0.27/download"],
+        strip_prefix = "unicode-ident-1.0.27",
+        build_file = Label("//third-party/bazel:BUILD.unicode-ident-1.0.27.bazel"),
     )
 
     maybe(
         http_archive,
-        name = "vendor__unicode-width-0.2.2",
-        sha256 = "b4ac048d71ede7ee76d585517add45da530660ef4390e49b098733c6e897f254",
+        name = "vendor__unicode-width-0.2.3",
+        sha256 = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557",
         type = "tar.gz",
-        urls = ["https://static.crates.io/crates/unicode-width/0.2.2/download"],
-        strip_prefix = "unicode-width-0.2.2",
-        build_file = Label("//third-party/bazel:BUILD.unicode-width-0.2.2.bazel"),
+        urls = ["https://static.crates.io/crates/unicode-width/0.2.3/download"],
+        strip_prefix = "unicode-width-0.2.3",
+        build_file = Label("//third-party/bazel:BUILD.unicode-width-0.2.3.bazel"),
     )
 
     maybe(
@@ -730,8 +730,8 @@ def crate_repositories():
 
     return [
         struct(repo = "vendor", is_dev_dep = False),
-        struct(repo = "vendor__cc-1.7.0", is_dev_dep = False),
-        struct(repo = "vendor__clap-4.6.7", is_dev_dep = False),
+        struct(repo = "vendor__cc-1.13.0", is_dev_dep = False),
+        struct(repo = "vendor__clap-4.6.10", is_dev_dep = False),
         struct(repo = "vendor__codespan-reporting-0.13.1", is_dev_dep = False),
         struct(repo = "vendor__foldhash-0.2.0", is_dev_dep = False),
         struct(repo = "vendor__indexmap-2.14.2", is_dev_dep = False),
@@ -739,6 +739,6 @@ def crate_repositories():
         struct(repo = "vendor__quote-1.0.47", is_dev_dep = False),
         struct(repo = "vendor__rustversion-1.0.23", is_dev_dep = False),
         struct(repo = "vendor__scratch-1.0.9", is_dev_dep = False),
-        struct(repo = "vendor__serde-1.0.229", is_dev_dep = False),
-        struct(repo = "vendor__syn-3.0.7", is_dev_dep = False),
+        struct(repo = "vendor__serde-1.0.230", is_dev_dep = False),
+        struct(repo = "vendor__syn-3.0.10", is_dev_dep = False),
     ]

@@ -113,7 +113,7 @@ rust_library(
     }),
     version = "2.14.2",
     deps = [
-        "@vendor__equivalent-1.0.2//:equivalent",
-        "@vendor__hashbrown-0.17.1//:hashbrown",
+        "@vendor__equivalent-1.0.3//:equivalent",
+        "@vendor__hashbrown-0.17.2//:hashbrown",
     ],
 )

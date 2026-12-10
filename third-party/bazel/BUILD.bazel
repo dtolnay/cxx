@@ -32,26 +32,26 @@ filegroup(
 
 # Workspace Member Dependencies
 alias(
-    name = "cc-1.7.0",
-    actual = "@vendor__cc-1.7.0//:cc",
+    name = "cc-1.13.0",
+    actual = "@vendor__cc-1.13.0//:cc",
     tags = ["manual"],
 )
 
 alias(
     name = "cc",
-    actual = "@vendor__cc-1.7.0//:cc",
+    actual = "@vendor__cc-1.13.0//:cc",
     tags = ["manual"],
 )
 
 alias(
-    name = "clap-4.6.7",
-    actual = "@vendor__clap-4.6.7//:clap",
+    name = "clap-4.6.10",
+    actual = "@vendor__clap-4.6.10//:clap",
     tags = ["manual"],
 )
 
 alias(
     name = "clap",
-    actual = "@vendor__clap-4.6.7//:clap",
+    actual = "@vendor__clap-4.6.10//:clap",
     tags = ["manual"],
 )
 
@@ -140,25 +140,25 @@ alias(
 )
 
 alias(
-    name = "serde-1.0.229",
-    actual = "@vendor__serde-1.0.229//:serde",
+    name = "serde-1.0.230",
+    actual = "@vendor__serde-1.0.230//:serde",
     tags = ["manual"],
 )
 
 alias(
     name = "serde",
-    actual = "@vendor__serde-1.0.229//:serde",
+    actual = "@vendor__serde-1.0.230//:serde",
     tags = ["manual"],
 )
 
 alias(
-    name = "syn-3.0.7",
-    actual = "@vendor__syn-3.0.7//:syn",
+    name = "syn-3.0.10",
+    actual = "@vendor__syn-3.0.10//:syn",
     tags = ["manual"],
 )
 
 alias(
     name = "syn",
-    actual = "@vendor__syn-3.0.7//:syn",
+    actual = "@vendor__syn-3.0.10//:syn",
     tags = ["manual"],
 )
