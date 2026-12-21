@@ -160,6 +160,7 @@ fn expand(ffi: Module, doc: Doc, attrs: OtherAttrs, apis: &[Api], types: &Types)
             non_snake_case,
             clippy::extra_unused_type_parameters,
             clippy::items_after_statements,
+            clippy::multiple_unsafe_ops_per_block,
             clippy::no_effect_underscore_binding,
             clippy::unsafe_derive_deserialize,
             clippy::upper_case_acronyms,
