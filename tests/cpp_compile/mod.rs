@@ -75,6 +75,22 @@ impl Test {
         fs::write(self.temp_dir.path().join(filename), contents).unwrap();
     }
 
+    /// Contents of the generated `.cc` file.
+    pub fn generated_cc(&self) -> String {
+        fs::read_to_string(&self.generated_cc).unwrap()
+    }
+
+    /// Appends to the generated `.cc` so a later [`Self::compile`] sees it in
+    /// the same translation unit.
+    pub fn append_generated_cc(&self, contents: &str) {
+        use std::io::Write;
+        let mut file = fs::OpenOptions::new()
+            .append(true)
+            .open(&self.generated_cc)
+            .unwrap();
+        file.write_all(contents.as_bytes()).unwrap();
+    }
+
     /// Compiles the `.cc` file generated in `Self::new`.
     ///
     /// # Panics
@@ -83,6 +99,13 @@ impl Test {
     /// (Compilation errors will *not* result in a panic.)
     #[must_use]
     pub fn compile(&self) -> CompilationResult {
+        self.compile_with_args(&[])
+    }
+
+    /// Like [`Self::compile`], but passes `extra_args` when the C++ compiler is
+    /// GCC. Clang and MSVC ignore them so tests can request GCC-only warnings.
+    #[must_use]
+    pub fn compile_with_args(&self, extra_args: &[&str]) -> CompilationResult {
         let mut build = cc::Build::new();
         build
             .include(self.temp_dir.path())
@@ -105,7 +128,11 @@ impl Test {
 
         // The `cc` crate does not currently expose the `Command` for building a
         // single C++ source file. Work around that by passing `-c <file.cc>`.
-        let mut command = build.get_compiler().to_command();
+        let compiler = build.get_compiler();
+        let mut command = compiler.to_command();
+        if compiler.is_like_gnu() && !compiler.is_like_clang() {
+            command.args(extra_args);
+        }
         command
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())

@@ -68,3 +68,48 @@ fn test_return_struct_with_ref() {
     );
     test.compile().assert_success();
 }
+
+/// Regression test for <https://github.com/dtolnay/cxx/issues/1769>.
+///
+/// `Vec<T>::Vec()` for a shared struct value-initializes through
+/// `cxxbridge1$rust_vec$...$new`. That shim writes a new vector, so its
+/// pointer parameter must not be const. A const pointer makes GCC treat the
+/// uninitialized `this` as a read and reject the constructor under
+/// `-Wmaybe-uninitialized` (which `-Werror` turns into a failed build).
+#[test]
+fn test_vec_of_shared_struct_constructor() {
+    let test = cpp_compile::Test::new(quote! {
+        #[cxx::bridge]
+        mod ffi {
+            struct BlobMetadata {
+                size: usize,
+            }
+
+            extern "Rust" {
+                fn example(vec: Vec<BlobMetadata>);
+            }
+        }
+    });
+
+    // Same translation unit as the explicit specialization, so GCC inlines the
+    // constructor and reports -Wmaybe-uninitialized when `new` takes const.
+    // `-fno-pic` overrides cc's default `-fPIC`, which hides this diagnostic
+    // on GCC 13; GCC 16 reports it even in PIC builds (issue 1769).
+    test.append_generated_cc(indoc! {"
+        void cxx_test_construct_shared_struct_vec() {
+          ::rust::Vec<::BlobMetadata> vec;
+          static_cast<void>(vec);
+        }
+    "});
+
+    test.compile_with_args(&["-Werror=maybe-uninitialized", "-fno-pic"])
+        .assert_success();
+
+    let generated = test.generated_cc();
+    assert!(
+        generated.contains(
+            "void cxxbridge1$rust_vec$BlobMetadata$new(::rust::Vec<::BlobMetadata> *ptr) noexcept;",
+        ),
+        "rust_vec new must take a mutable pointer, matching the write in the Rust shim:\n{generated}",
+    );
+}
