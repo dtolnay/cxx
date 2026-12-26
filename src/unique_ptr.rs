@@ -142,6 +142,16 @@ unsafe impl<T> Sync for UniquePtr<T> where T: Sync + UniquePtrTarget {}
 // regardless whether the pointer's target is Unpin.
 impl<T> Unpin for UniquePtr<T> where T: UniquePtrTarget {}
 
+impl<T> Default for UniquePtr<T>
+where
+    T: UniquePtrTarget,
+{
+    /// Returns a null pointer, like a default-constructed C++ `std::unique_ptr`.
+    fn default() -> Self {
+        Self::null()
+    }
+}
+
 impl<T> Drop for UniquePtr<T>
 where
     T: UniquePtrTarget,
