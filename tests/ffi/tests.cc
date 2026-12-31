@@ -1005,6 +1005,92 @@ extern "C" const char *cxx_run_test() noexcept {
   (void)rust::Vec<size_t>();
   (void)rust::Vec<rust::isize>();
 
+  {
+    rust::Vec<uint8_t> v;
+    v.push_back(10);
+    v.push_back(20);
+    v.push_back(30);
+    while (v.size() < v.capacity()) {
+      v.push_back(0);
+    }
+    ASSERT(v.size() == v.capacity());
+    v.push_back(v[0]);
+    ASSERT(v.front() == 10 && v.back() == 10);
+
+    while (v.size() < v.capacity()) {
+      v.push_back(0);
+    }
+    ASSERT(v.size() == v.capacity());
+    v.push_back(std::move(v[0]));
+    ASSERT(v.back() == 10);
+
+    while (v.size() < v.capacity()) {
+      v.push_back(0);
+    }
+    ASSERT(v.size() == v.capacity());
+    v.emplace_back(v[0]);
+    ASSERT(v.back() == 10);
+
+    v.reserve(v.size() + 2);
+    ASSERT(v.size() < v.capacity());
+    v.push_back(v[0]);
+    ASSERT(v.back() == 10);
+  }
+
+  {
+    rust::Vec<rust::String> v;
+    v.push_back(rust::String("alpha"));
+    v.push_back(rust::String("beta"));
+    v.push_back(rust::String("gamma"));
+    while (v.size() < v.capacity()) {
+      v.push_back(rust::String("pad"));
+    }
+    ASSERT(v.size() == v.capacity());
+    v.push_back(v[0]);
+    ASSERT(v.front() == "alpha" && v.back() == "alpha");
+
+    while (v.size() < v.capacity()) {
+      v.push_back(rust::String("pad"));
+    }
+    ASSERT(v.size() == v.capacity());
+    rust::String expected("alpha");
+    v.push_back(std::move(v[0]));
+    ASSERT(v.back() == expected);
+
+    while (v.size() < v.capacity()) {
+      v.push_back(rust::String("pad"));
+    }
+    ASSERT(v.size() == v.capacity());
+    v.emplace_back(v[1]);
+    ASSERT(v.back() == "beta");
+  }
+
+  {
+    rust::Vec<Shared> v;
+    v.push_back(Shared{1010});
+    v.push_back(Shared{1011});
+    while (v.size() < v.capacity()) {
+      v.push_back(Shared{0});
+    }
+    ASSERT(v.size() == v.capacity());
+    v.push_back(v[0]);
+    ASSERT(v.front().z == 1010 && v.back().z == 1010);
+
+    while (v.size() < v.capacity()) {
+      v.push_back(Shared{0});
+    }
+    ASSERT(v.size() == v.capacity());
+    v.push_back(std::move(v[0]));
+    ASSERT(v.back().z == 1010);
+
+    while (v.size() < v.capacity()) {
+      v.push_back(Shared{0});
+    }
+    ASSERT(v.size() == v.capacity());
+    v.emplace_back(v[1]);
+    ASSERT(v.back().z == 1011);
+  }
+
   cxx_test_suite_set_correct();
   return nullptr;
 }
